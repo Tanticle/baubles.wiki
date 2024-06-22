@@ -4,7 +4,7 @@ Found under the namespace `baubles`, the mod provides 7 different tags for items
 | Slot Type | Tag | Notes |
 |-----------|-----|-------|
 | Amulet | `baubles:amulet` | |
-| Ring | `baubles:ring` | An item tagged as a ring will fit in both ring slots. |
+| Ring | `baubles:ring` | An item tagged as a ring will fit into either ring slots. |
 | Belt | `baubles:belt` | |
 | Head | `baubles:head` | Not to be confused with the vanilla helmet slot. |
 | Body | `baubles:body` | Not to be confused with the vanilla chestplate slot. |
