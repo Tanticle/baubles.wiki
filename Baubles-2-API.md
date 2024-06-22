@@ -1,1 +1,0 @@
-Welcome to the Baubles 2 API wiki.
