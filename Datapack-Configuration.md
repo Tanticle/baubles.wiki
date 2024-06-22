@@ -1,6 +1,4 @@
-# Datapack Configuration
 Baubles 2 provides ways for developers and modpack developers to configure properties of their items via datapacks, specificially tags.
-
 Found under the namespace `baubles`, the mod provides 7 different tags for items to be sorted into, each corresponding to one of the bauble slots:
 
 | Slot Type | Tag | Notes |
