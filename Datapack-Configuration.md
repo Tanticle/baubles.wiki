@@ -11,7 +11,7 @@ Found under the namespace `baubles`, the mod provides 7 different tags for items
 | Charm | `baubles:charm` | |
 | Trinket/Any | `baubles:any` | An item tagged as a trinket can be put into any of the bauble slots. |
 
-For reference, the folder structure for baubles tag has to look like the following tree:
+For reference, the folder structure for baubles tag has to follow the following tree:
 ```
 data/
 └── baubles/
