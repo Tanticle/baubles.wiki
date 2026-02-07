@@ -17,9 +17,9 @@ public class Example {
     }
 }
 
-**Fun Fact!** You can register a renderer for a bauble item that is not implementing any special behaviour using the IBauble interface or capability. If you want a regular ring, belt or amulet that shows up on your player and does nothing else, you can do that! 
 ```
 
+**Fun Fact!** You can register a renderer for a bauble item that is not implementing any special behaviour using the IBauble interface or capability. If you want a regular ring, belt or amulet that shows up on your player and does nothing else, you can do that! 
 
 ## The `IBaubleRenderer` Interface
 The renderer interface is compromised out of 2 distinct parts:
