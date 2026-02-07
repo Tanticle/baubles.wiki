@@ -13,9 +13,11 @@ public class Example {
 
     @SubscribeEvent
     public static void onClientInit(final FMLClientSetupEvent event) {
-        BaublesAPI.getRenderers().registerRenderer(ID, new ExampleBaubleRenderer()));
+        Baubles.API.registerRenderer(ID, new ExampleBaubleRenderer()));
     }
 }
+
+**Fun Fact!** You can register a renderer for a bauble item that is not implementing any special behaviour using the IBauble interface or capability. If you want a regular ring, belt or amulet that shows up on your player and does nothing else, you can do that! 
 ```
 
 
