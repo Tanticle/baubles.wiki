@@ -2,15 +2,15 @@
 Baubles 2 provides two ways of giving items specific behaviour of how they interact with the mod. Those being:
 
 * A simple `IBauble` interface that can be implemented into the item class itself. This is recommended if your mod has a hard dependency on Baubles 2, and it will never be missing.
-* The ``baubles:bauble`` ItemCapability, which implements the IBauble interface. An item needs to provide this capability when queried, and is the recommended option when Baubles 2 is _optional_, as it can simply be ommited if the mod is not found.
+* The ``baubles:bauble`` ItemCapability, which implements the IBauble interface. An item needs to provide this capability when queried, and is the recommended option when Baubles 2 is _optional_, as it can simply be omitted if the mod is not found.
 
-Regardless of which option is choosen, the implementation remains the same.
+Regardless of which option is chosen, the implementation remains the same.
 
 ## Defining Behaviour
-A bauble implementation is composed out of only 5 methods. These methods can be implemented however a developer wishes, with all of them being defauled to "no behaviour" if not implement. All of them provide the same 3 arguments:
-* The BaubleType, an enum which defines the slot this method is currently evaluated on. This may be interesting to you if your bauble can be put into multiple slots.
+A bauble implementation is composed out of only 5 methods. These methods can be implemented however a developer wishes, with all of them being defaulted to "no behaviour" if not implement. All of them provide the same 3 arguments:
+* The `BaubleType`, an enum which defines the slot this method is currently evaluated on. This may be interesting to you if your bauble can be put into multiple slots.
 * The ItemStack, the bauble ItemStack currently being evaluated.
-* The Player, the current holder of the BaubleType and ItemStack, interacting with both.
+* The Player, the current holder of the `BaubleType` and ItemStack, interacting with both.
 
 | Method Name | Purpose |
 |-------------|---------|
@@ -25,4 +25,6 @@ A bauble implementation is composed out of only 5 methods. These methods can be 
 ## Determining Slots
 Finally, a bauble that cannot be put into a bauble slot is somewhat worthless. As such, the valid bauble slots for this specific bauble need to be specified. This is done via tags in a simple datapack. For more information on that, see [Datapack Configuration](https://github.com/Tanticle/baubles/wiki/Datapack-Configuration).
 
-**Tip:** For data generation, the ``BaublesData#Tags`` inner class contains all TagKeys for easy usage.
+Alternatively, `DataComponents` can be used to define what slots are valid for the given bauble. The ``DataComponentType`` for the bauble component can be found in the root class of ``Baubles``, and represents a ``List<BaubleType>`` of valid slots.
+
+**Tip:** For data generation, the ``Baubles#Tags`` inner class contains all TagKeys for easy usage.
