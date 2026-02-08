@@ -3,19 +3,18 @@ Having an item in a bauble slot is nice and all, but wouldn't it be so much fun 
 **Tip:** When launching the game through the modding environment, a "Toggle Baubles Debug Renderer`` keybind is available. This maps to `Shift + B` by default, and will toggle the rendering of an overlay on the (now semi-transparent) player model, marking the pose origins for the different model parts. This mapping can also be remapped under the "Miscellaneous" keybind category.
 
 ## Registration
-Before a renderer is considered by Baubles 2, it needs to be registered by the implementing mod. As with all rendering-related things in Minecraft, this has to be done on the client. It is recommended to do this at a very early stage, such as the `FMLClientSetupEvent`. Other than that, one must only provide the ResourceLocation of the item, as well as an instance of the renderer.
+Before a renderer is considered by Baubles 2, it needs to be registered by the implementing mod. As with all rendering-related things in Minecraft, this has to be done on the client. Baubles 2 exposes the `BaublesEvent.RendererRegistration` for this purpose. Other than that, one must only provide the `ResourceLocation` of the item, as well as an instance of the renderer.
 
 Here is a simple example:
 ```java
-@EventBusSubscriber(modid = "baubles", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public class Example {
-    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("baubles", "ring");
+    @EventBusSubscriber(modid = "baubles_example", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static final class ModBusSubscriber {
 
-    @SubscribeEvent
-    public static void onClientInit(final FMLClientSetupEvent event) {
-        Baubles.API.registerRenderer(ID, new ExampleBaubleRenderer()));
+        @SubscribeEvent
+        public static void onBaublesRendererRegistration(final BaublesEvent.RendererRegistration event) {
+			event.registerRenderer(ID, new BaublesRenderer());
+        }
     }
-}
 
 ```
 
