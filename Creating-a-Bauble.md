@@ -22,6 +22,10 @@ A bauble implementation is composed out of only 5 methods. These methods can be 
 
 **Note:** With the exception of `canEquip` and `canUnequip`, which are only executed on the server, all methods are fired on both the client and the server.
 
+Alternatively, Baubles 2 also exposes 3 different events that can be used to execute logic on a bauble slot and its associated ItemStack. Those events are `BaublesEvent.Equip` and `BaublesEvent.Unequip`respectively. Both are only fired on the server and can be cancelled to abort the action that triggered it. In addition to that is also the `BaublesEvent.WornTick` event which is fired every tick for every slot currently containing an ItemStack. This particular event is fired on both the server and the client. Lastly, all 3 events provide the current `BaubleType` slot, the current `ItemStack`` and the player holding the ``IBaubleHolder`` attachment.
+
+**Note:** The events are fired before the associated functions in the `IBauble` interface are called. Therefor, if the ``Equip`` or ``Unequip`` events are cancelled, these methods will not be called.
+
 ## Determining Slots
 Finally, a bauble that cannot be put into a bauble slot is somewhat worthless. As such, the valid bauble slots for this specific bauble need to be specified. This is done via tags in a simple datapack. For more information on that, see [Datapack Configuration](https://github.com/Tanticle/baubles/wiki/Datapack-Configuration).
 
