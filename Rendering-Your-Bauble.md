@@ -7,15 +7,14 @@ Before a renderer is considered by Baubles 2, it needs to be registered by the i
 
 Here is a simple example:
 ```java
-    @EventBusSubscriber(modid = "baubles_example", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static final class ModBusSubscriber {
+@EventBusSubscriber(modid = "baubles_example", bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public static final class ModBusSubscriber {
 
-        @SubscribeEvent
-        public static void onBaublesRendererRegistration(final BaublesEvent.RendererRegistration event) {
-			event.registerRenderer(ID, new BaublesRenderer());
-        }
+    @SubscribeEvent
+    public static void onBaublesRendererRegistration(final BaublesEvent.RendererRegistration event) {
+        event.registerRenderer(ID, new BaublesRenderer());
     }
-
+}
 ```
 
 **Fun Fact!** You can register a renderer for a bauble item that is not implementing any special behaviour using the IBauble interface or capability. If you want a regular ring, belt or amulet that shows up on your player and does nothing else, you can do that! 
