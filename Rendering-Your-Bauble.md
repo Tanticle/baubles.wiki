@@ -27,6 +27,13 @@ The renderer interface is compromised out of 2 distinct parts:
 There are a total of 4 render methods, you can probably guess what each of them do by their name alone: `renderHead`, `renderBody`, `renderArm` and `renderLeg`. All of these methods will follow the transformations of the base player model, regardless of where those transformations come from. The following facts should be considered when implementing them:
 
 * The origin point of the pose stack for each of these methods is centered on the bottom face of their respective model part.
-* The `renderArm` method also provides a `isThinModel` flag for whether the player uses the Steve or Alex model.
 * The `renderArm` and `renderLeg` method provide a `HumanoidArm` and `HumanoidLeg` enum respectively, indicating whether it is the right of left limb.
-* All render methods provide a `BaubleType` and `ItemStack` for each specific stack present within the players bauble inventory. Those can be used to render a bauble differently based on item components and in what slot it is present.
+* The `renderArm` method also provides a `isThinModel` flag for whether the player uses the Steve or Alex model.
+* All render methods provide the `BaubleRenderContext` containing the currently rendered bauble `ItemStack` and `BaubleType` slot, and any custom data one might need and populate themselves. The current `AvatarRenderState` is also provided. Those can be used to render a bauble differently based on item components and in what slot it is present, the avatar's state and custom data.
+
+Finally, it also contains the `prepareRenderState` method to encapsulate any data needed to render the bauble properly via a `BaubleRenderContext`. However, while the 4 render methods are all optional and only need to be implemented when one wishes to have the bauble render something on those parts of the `Avatar`, this method must always be implemented. Carefully read the next section for more info on...
+
+## The `BaubleRenderContext`
+Due to changes to how rendering works starting in 26.1, the `Avatar` entity, the current `Level` etc. can no longer be directly accessed during the rendering itself. Instead, one must now provide a `BaubleRenderContext` in the renderer that encapsulates all data necessary for the rendering of the bauble. If one needs additional data, they must create a custom data class extending the abstract `BaubleRenderContext`, then construct, populate and return it in the `IBaubleRenderer#prepareRenderState` method. This method provides the currently rendered `Avatar` entity (which can be either a `Player` or a `Mannequin`), the currently rendered bauble `ItemStack` and `BaubleType` slot and the current `Level`. This object is then passed back into the individual render methods and can be used.
+
+Alternatively, if no additional data is required, one may simple return `BaubleRenderContext#create` which only requires the bauble `ItemStack` and `BaubleType` slot to construct a default implementation of `BaubleRenderContext`.
